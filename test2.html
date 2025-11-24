@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم طبلية | مذاق الأصالة</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- متغيرات الألوان الجديدة --- */
+        :root {
+            --primary-color: #E65100; /* برتقالي محروق - فاتح للشهية */
+            --primary-hover: #bf360c;
+            --secondary-color: #1B2631; /* كحلي غامق جداً - للفخامة */
+            --light-bg: #FDFBF7; /* أبيض كريمي مريح للعين */
+            --text-color: #2c3e50;
+            --card-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        }
+        
+        body {
+            font-family: 'Almarai', sans-serif; /* تطبيق خط المراعي */
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+        
+        /* --- تنسيق الناف بار --- */
+        .navbar {
+            background-color: var(--secondary-color);
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: #fff !important;
+        }
+        
+        .navbar-brand i {
+            color: var(--primary-color);
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin: 0 12px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-color) !important;
+        }
+
+        /* --- تنسيق الهيرو (الواجهة) --- */
+        .hero-section {
+            background: linear-gradient(rgba(27, 38, 49, 0.75), rgba(27, 38, 49, 0.6)), 
+                        url('https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* تأثير بارالاكس */
+            height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+        
+        .hero-content p {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 35px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* --- تنسيق الأزرار --- */
+        .btn-primary {
+            background-color: var(--primary-color);
+            border: none;
+            padding: 14px 40px;
+            font-weight: 700;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(230, 81, 0, 0.4);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(230, 81, 0, 0.6);
+        }
+
+        /* --- العناوين --- */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+            font-weight: 800;
+            color: var(--secondary-color);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60%;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- البطاقات (Cards) --- */
+        .category-card {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            background: #fff;
+            box-shadow: var(--card-shadow);
+            height: 100%;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .category-card img {
+            height: 240px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .category-card .card-body {
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .category-card h5 {
+            color: var(--secondary-color);
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        /* --- المعرض --- */
+        .chicken-gallery {
+            display: none;
+            background-color: #fff;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .chicken-gallery.active {
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            margin-bottom: 25px;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        
+        .price-tag {
+            color: var(--primary-color);
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        /* --- قسم من نحن --- */
+        .about-img {
+            border-radius: 20px;
+            box-shadow: 20px 20px 0px rgba(230, 81, 0, 0.1);
+        }
+
+        /* --- التذييل (Footer) --- */
+        .footer {
+            background-color: var(--secondary-color);
+            color: #b0bec5;
+            padding: 70px 0 20px;
+            margin-top: 80px;
+        }
+        
+        .footer h5 {
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 25px;
+            border-right: 3px solid var(--primary-color);
+            padding-right: 10px;
+        }
+        
+        .footer ul li a {
+            color: #b0bec5;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        
+        .footer ul li a:hover {
+            color: var(--primary-color);
+            padding-right: 8px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            margin-left: 10px;
+            color: #fff;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary-color);
+            transform: rotate(360deg);
+        }
+
+        /* Scrollbar مخصص */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color); 
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-utensils me-2"></i> طبلية
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">الرئيسية</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#menu">قائمة الطعام</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">قصتنا</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">تواصل معنا</a></li>
+                </ul>
+                <div class="ms-3 d-none d-lg-block">
+                    <a href="#menu" class="btn btn-primary btn-sm rounded-pill px-4">اطلب الآن</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1>الأكل المصري على أصوله</h1>
+                <p>في مطعم طبلية، نجمع لك بين عبق الماضي ونكهات الحاضر في أطباق مُعدة بكل حب وإتقان.</p>
+                <div class="d-flex justify-content-center gap-3">
+                    <a href="#menu" class="btn btn-primary"><i class="fas fa-book-open ms-2"></i> قائمة الطعام</a>
+                    <a href="#contact" class="btn btn-outline-light rounded-pill px-4 py-3 fw-bold">احجز طاولتك</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories-section py-5" id="menu">
+        <div class="container">
+            <h2 class="section-title">ماذا تشتهي اليوم؟</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="مشويات دجاج">
+                        <div class="card-body">
+                            <h5><i class="fas fa-drumstick-bite me-2 text-warning"></i> قسم الدجاج</h5>
+                            <p class="text-muted">تشكيلة من الدجاج المشوي والمقلي بخلطاتنا السرية.</p>
+                            <button class="btn btn-primary w-100 mt-2" id="showChicken">عرض القائمة</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="card-img-top" alt="لحوم ومشويات">
+                        <div class="card-body">
+                            <h5><i class="fas fa-hamburger me-2 text-warning"></i> قسم اللحوم</h5>
+                            <p class="text-muted">كباب، كفتة، وطواجن لحم بلدي طازج يومياً.</p>
+                            <button class="btn btn-outline-dark w-100 mt-2">قريباً</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="card-img-top" alt="مقبلات">
+                        <div class="card-body">
+                            <h5><i class="fas fa-leaf me-2 text-warning"></i> المقبلات والسلطات</h5>
+                            <p class="text-muted">بداية شهية مع تشكيلة المقبلات الشرقية والغربية.</p>
+                            <button class="btn btn-outline-dark w-100 mt-2">قريباً</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="chicken-gallery py-5" id="chickenGallery">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="fw-bold text-dark">أطباق الدجاج المميزة</h3>
+                <button class="btn btn-sm btn-outline-danger" id="closeGallery"><i class="fas fa-times"></i> إغلاق</button>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 col-sm-6">
+                    <div class="gallery-item h-100">
+                        <img src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="دجاج شواية">
+                        <div class="p-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="mb-0 fw-bold">دجاج شواية</h5>
+                                <span class="price-tag">45 ر.س</span>
+                            </div>
+                            <p class="text-muted small">نصف دجاجة متبلة بخلطة الأعشاب مع الأرز البخاري.</p>
+                            <button class="btn btn-sm btn-primary w-100"><i class="fas fa-cart-plus"></i> أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="gallery-item h-100">
+                        <img src="https://images.unsplash.com/photo-1615557960916-5f4791effe9d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="بروستد">
+                        <div class="p-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="mb-0 fw-bold">بروستد طبلية</h5>
+                                <span class="price-tag">38 ر.س</span>
+                            </div>
+                            <p class="text-muted small">4 قطع دجاج مقرمش مع البطاطس والثومية.</p>
+                            <button class="btn btn-sm btn-primary w-100"><i class="fas fa-cart-plus"></i> أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="gallery-item h-100">
+                        <img src="https://images.unsplash.com/photo-1564834724105-918b73d1b9e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="كاري دجاج">
+                        <div class="p-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="mb-0 fw-bold">طاجن دجاج</h5>
+                                <span class="price-tag">50 ر.س</span>
+                            </div>
+                            <p class="text-muted small">دجاج مطهو بالفرن مع الخضروات الطازجة.</p>
+                            <button class="btn btn-sm btn-primary w-100"><i class="fas fa-cart-plus"></i> أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section py-5" id="about">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <h4 class="text-primary fw-bold">قصتنا</h4>
+                    <h2 class="mb-4 fw-bolder display-6 text-dark">نحن لا نقدم مجرد طعام، بل نقدم تجربة.</h2>
+                    <p class="text-secondary lead">منذ عام 2015، بدأنا رحلتنا في مطعم طبلية بشغف لإعادة تقديم المأكولات الشرقية بلمسة عصرية.</p>
+                    <p class="text-muted">نحن نؤمن بأن الطعام الجيد يبدأ من المكونات الطازجة، لذلك نتعامل مع أفضل المزارع المحلية لضمان جودة كل طبق نقدمه لكم.</p>
+                    <div class="mt-4 d-flex gap-3">
+                        <div>
+                            <h3 class="fw-bold text-primary">15+</h3>
+                            <span class="text-muted small">عام خبرة</span>
+                        </div>
+                        <div class="vr"></div>
+                        <div>
+                            <h3 class="fw-bold text-primary">50k+</h3>
+                            <span class="text-muted small">عميل سعيد</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="img-fluid about-img w-100" alt="فريق المطعم">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-md-4">
+                    <h5 class="text-white"><i class="fas fa-utensils me-2"></i> طبلية</h5>
+                    <p class="small">وجهتك الأولى للمذاق الأصيل. نسعى دائماً لتقديم الأفضل لعملائنا بجودة لا تضاهى وخدمة تليق بكم.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h5>روابط سريعة</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">الرئيسية</a></li>
+                        <li class="mb-2"><a href="#menu">قائمة الطعام</a></li>
+                        <li class="mb-2"><a href="#about">عن المطعم</a></li>
+                        <li class="mb-2"><a href="#">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>معلومات التواصل</h5>
+                    <ul class="list-unstyled small">
+                        <li class="mb-3"><i class="fas fa-map-marker-alt me-2 text-primary"></i> شارع التحلية، الرياض، السعودية</li>
+                        <li class="mb-3"><i class="fas fa-phone-alt me-2 text-primary"></i> +966 55 123 4567</li>
+                        <li class="mb-3"><i class="fas fa-envelope me-2 text-primary"></i> hello@tabliya.sa</li>
+                        <li><i class="fas fa-clock me-2 text-primary"></i> يومياً: 1:00 ظهراً - 12:00 منتصف الليل</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-top border-secondary mt-5 pt-4 text-center">
+                <p class="mb-0 small">&copy; 2025 جميع الحقوق محفوظة لمطعم طبلية.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <script>
+        $(document).ready(function() {
+            // منطق عرض وإخفاء المعرض
+            $('#showChicken').click(function() {
+                $('#chickenGallery').addClass('active');
+                $('html, body').animate({
+                    scrollTop: $('#chickenGallery').offset().top - 100
+                }, 600);
+            });
+
+            $('#closeGallery').click(function(){
+                 $('#chickenGallery').removeClass('active');
+                 $('html, body').animate({
+                    scrollTop: $('#menu').offset().top - 100
+                }, 600);
+            });
+
+            // تلوين الناف بار عند السكرول
+            $(window).scroll(function() {
+                if ($(this).scrollTop() > 50) {
+                    $('.navbar').addClass('bg-dark').css('padding', '10px 0');
+                } else {
+                    $('.navbar').removeClass('bg-dark').css('padding', '15px 0');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

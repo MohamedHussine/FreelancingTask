@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم طبلية - تجربة طعام استثنائية</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts - Mirza -->
+    <link href="https://fonts.googleapis.com/css2?family=Mirza:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2a9d8f;
+            --secondary-color: #e9c46a;
+            --accent-color: #e76f51;
+            --dark-color: #264653;
+            --light-color: #f8f9fa;
+            --gray-color: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Mirza', cursive;
+            background-color: #fefefe;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* شريط التنقل */
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            padding: 10px 0;
+            background-color: rgba(255, 255, 255, 0.95);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 2rem;
+            color: var(--dark-color);
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar-brand i {
+            color: var(--primary-color);
+            margin-left: 8px;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: var(--dark-color) !important;
+            margin: 0 8px;
+            position: relative;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            bottom: 0;
+            right: 0;
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .nav-btn {
+            background: var(--primary-color);
+            color: white;
+            border-radius: 30px;
+            padding: 8px 20px;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+        
+        .nav-btn:hover {
+            background: var(--dark-color);
+            color: white;
+        }
+        
+        /* قسم الهيرو */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(42, 157, 143, 0.9) 0%, rgba(38, 70, 83, 0.9) 100%), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 90vh;
+            color: white;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            line-height: 1.2;
+        }
+        
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-right: auto;
+            margin-left: auto;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-color);
+            border: none;
+            padding: 12px 35px;
+            font-weight: bold;
+            border-radius: 30px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(231, 111, 81, 0.3);
+            font-size: 1.2rem;
+        }
+        
+        .btn-primary:hover {
+            background-color: #d45a3d;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(231, 111, 81, 0.4);
+        }
+        
+        .btn-outline-light {
+            border: 2px solid white;
+            padding: 12px 35px;
+            font-weight: bold;
+            border-radius: 30px;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+        
+        .btn-outline-light:hover {
+            background-color: white;
+            color: var(--dark-color);
+        }
+        
+        /* قسم التصنيفات */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+            position: relative;
+            color: var(--dark-color);
+        }
+        
+        .section-title h2 {
+            font-weight: 700;
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--gray-color);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.3rem;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            bottom: -15px;
+            right: 50%;
+            transform: translateX(50%);
+            border-radius: 2px;
+        }
+        
+        .category-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            background: white;
+            height: 100%;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .category-card img {
+            height: 220px;
+            object-fit: cover;
+            transition: all 0.5s;
+        }
+        
+        .category-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .category-card .card-body {
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .category-card h5 {
+            color: var(--dark-color);
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .category-card p {
+            color: var(--gray-color);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .category-card .btn {
+            background-color: var(--primary-color);
+            border: none;
+            border-radius: 30px;
+            padding: 8px 25px;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+        
+        .category-card .btn:hover {
+            background-color: var(--dark-color);
+        }
+        
+        /* معرض صور الدجاج */
+        .chicken-gallery {
+            display: none;
+            background-color: #f8f9fa;
+            padding: 80px 0;
+            border-radius: 20px;
+            margin-top: 40px;
+        }
+        
+        .chicken-gallery.active {
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .gallery-item {
+            margin-bottom: 30px;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            background: white;
+            transition: all 0.3s;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: all 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-item .content {
+            padding: 20px;
+        }
+        
+        .gallery-item h5 {
+            color: var(--dark-color);
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+        
+        .gallery-item p {
+            color: var(--gray-color);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .gallery-item .price {
+            color: var(--accent-color);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        
+        /* قسم من نحن */
+        .about-section {
+            padding: 100px 0;
+            background: linear-gradient(to left, #f8f9fa 0%, white 100%);
+        }
+        
+        .about-content h2 {
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+            font-size: 2.5rem;
+        }
+        
+        .about-content h2:after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 4px;
+            background: var(--secondary-color);
+            bottom: -10px;
+            right: 0;
+            border-radius: 2px;
+        }
+        
+        .about-content p {
+            margin-bottom: 20px;
+            color: #555;
+            font-size: 1.3rem;
+            line-height: 1.8;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 30px;
+        }
+        
+        .feature-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-size: 1.2rem;
+        }
+        
+        .feature-list i {
+            color: var(--primary-color);
+            margin-left: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .about-image {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transform: rotate(2deg);
+            transition: all 0.5s;
+        }
+        
+        .about-image:hover {
+            transform: rotate(0deg);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            transition: all 0.5s;
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* تذييل الصفحة */
+        .footer {
+            background: linear-gradient(to right, var(--dark-color) 0%, #1a3340 100%);
+            color: white;
+            padding: 70px 0 20px;
+        }
+        
+        .footer h5 {
+            color: var(--secondary-color);
+            margin-bottom: 25px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            font-size: 1.5rem;
+        }
+        
+        .footer h5:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background: var(--primary-color);
+            bottom: -8px;
+            right: 0;
+        }
+        
+        .footer p {
+            color: #ddd;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer ul {
+            padding: 0;
+            list-style: none;
+        }
+        
+        .footer ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            font-size: 1.2rem;
+        }
+        
+        .footer ul li a i {
+            margin-left: 8px;
+            font-size: 1rem;
+        }
+        
+        .footer ul li a:hover {
+            color: var(--secondary-color);
+            padding-right: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-left: 10px;
+            color: white;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 1.1rem;
+        }
+        
+        /* تأثيرات التمرير */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* وسائط متجاوبة */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.3rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.3rem;
+            }
+            
+            .about-section, .categories-section {
+                padding: 60px 0;
+            }
+            
+            .navbar-brand {
+                font-size: 1.7rem;
+            }
+            
+            .nav-link, .nav-btn {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-utensils"></i>طبلية
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#menu">قائمة الطعام</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">من نحن</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">اتصل بنا</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-btn" href="#">اطلب الآن</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- قسم البطل -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1>تجربة طعام لا تُنسى في مطعم طبلية</h1>
+                <p>استمتع بأشهى المأكولات الشرقية والأطباق العالمية المحضرة بأيدي أمهر الطهاة، في أجواء عائلية راقية تتناسب مع جميع الأذواق.</p>
+                <a href="#menu" class="btn btn-primary btn-lg">استعرض قائمة الطعام</a>
+                <a href="#about" class="btn btn-outline-light btn-lg me-3">تعرف علينا</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التصنيفات -->
+    <section class="categories-section py-5" id="menu">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>اكتشف تشكيلتنا المميزة</h2>
+                <p>نقدم لكم مجموعة متنوعة من الأطباق الشهية المحضرة بعناية فائقة من أفضل المكونات الطازجة</p>
+            </div>
+            <div class="row">
+                <div class="col-md-4 fade-in">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1604503468506-a8da13d82791?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="card-img-top" alt="أطباق الدجاج">
+                        <div class="card-body">
+                            <h5 class="card-title">أطباق الدجاج</h5>
+                            <p class="card-text">استمتع بمجموعة متنوعة من أطباق الدجاج الشهية المحضرة بتقنيات طهي مختلفة</p>
+                            <button class="btn btn-primary" id="showChicken">استعرض الدجاج</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="card-img-top" alt="أطباق اللحوم">
+                        <div class="card-body">
+                            <h5 class="card-title">أطباق اللحوم</h5>
+                            <p class="card-text">أشهى أطباق اللحوم المطهوة ببطء مع التوابل الخاصة لمذاق لا يقاوم</p>
+                            <button class="btn btn-primary">استعرض اللحوم</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="card-img-top" alt="مقبلات وسلطات">
+                        <div class="card-body">
+                            <h5 class="card-title">مقبلات وسلطات</h5>
+                            <p class="card-text">تشكيلة مميزة من المقبلات والسلطات الطازجة لتبدأ بها وجبتك</p>
+                            <button class="btn btn-primary">استعرض المقبلات</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- معرض صور الدجاج -->
+    <section class="chicken-gallery" id="chickenGallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>أطباق الدجاج الشهية</h2>
+                <p>اكتشف تشكيلتنا المميزة من أطباق الدجاج المحضرة بعناية فائقة</p>
+            </div>
+            <div class="row">
+                <div class="col-md-4 fade-in">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="دجاج مشوي">
+                        <div class="content">
+                            <h5>دجاج مشوي</h5>
+                            <p>دجاج مشوي بطريقة خاصة مع الأعشاب والتوابل</p>
+                            <div class="price">45 ر.س</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1604503468506-a8da13d82791?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="دجاج كرسبي">
+                        <div class="content">
+                            <h5>دجاج كرسبي</h5>
+                            <p>قطع دجاج مقرمشة مع صلصة خاصة</p>
+                            <div class="price">38 ر.س</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1608039755401-742074f0548d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="دجاج بالفرن">
+                        <div class="content">
+                            <h5>دجاج بالفرن</h5>
+                            <p>دجاج مطهو في الفرن مع الخضروات</p>
+                            <div class="price">42 ر.س</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="دجاج تكا">
+                        <div class="content">
+                            <h5>دجاج تكا ماسالا</h5>
+                            <p>طبق دجاج بالطريقة الهندية مع صلصة الكريمة</p>
+                            <div class="price">48 ر.س</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1555939614-58c7e4e1460f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="دجاج بروستد">
+                        <div class="content">
+                            <h5>دجاج بروستد</h5>
+                            <p>دجاج مقلي بطريقة البروستد الأمريكية</p>
+                            <div class="price">40 ر.س</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="دجاج بالكاري">
+                        <div class="content">
+                            <h5>دجاج بالكاري</h5>
+                            <p>دجاج مطهو مع الكاري والتوابل الشرقية</p>
+                            <div class="price">44 ر.س</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم من نحن -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 fade-in">
+                    <div class="about-content">
+                        <h2>من نحن</h2>
+                        <p>مطعم طبلية هو وجهتك المثالية لتجربة طعام استثنائية تجمع بين الأصالة والحداثة. منذ تأسيسنا عام 2010، ونحن نعمل على تقديم أفضل الأطباق الشرقية والعالمية بأعلى معايير الجودة.</p>
+                        <p>نفتخر بفريقنا من الطهاة المحترفين الذين يجمعون بين الخبرة الطويلة والإبداع في تحضير الأطباق، مما يضمن تقديم نكهات فريدة تتناسب مع جميع الأذواق.</p>
+                        
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check-circle"></i> أجود أنواع المكونات الطازجة</li>
+                            <li><i class="fas fa-check-circle"></i> طهاة محترفين بخبرة عالمية</li>
+                            <li><i class="fas fa-check-circle"></i> خدمة عملاء على أعلى مستوى</li>
+                            <li><i class="fas fa-check-circle"></i> أجواء عائلية مريحة وأنيقة</li>
+                        </ul>
+                        
+                        <a href="#contact" class="btn btn-primary mt-3">اتصل بنا</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 fade-in">
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="مطعم طبلية">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 fade-in">
+                    <h5>مطعم طبلية</h5>
+                    <p>أشهى المأكولات وأجودها في مكان واحد. نقدم لكم أفضل تجربة طعام مع أطباقنا المميزة المحضرة بعناية فائقة.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-snapchat-ghost"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 fade-in">
+                    <h5>روابط سريعة</h5>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                        <li><a href="#menu"><i class="fas fa-chevron-left"></i> قائمة الطعام</a></li>
+                        <li><a href="#about"><i class="fas fa-chevron-left"></i> من نحن</a></li>
+                        <li><a href="#contact"><i class="fas fa-chevron-left"></i> اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 fade-in">
+                    <h5>تصنيفات الطعام</h5>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> أطباق الدجاج</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> أطباق اللحوم</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> مقبلات وسلطات</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> مشروبات وحلويات</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 fade-in">
+                    <h5>معلومات الاتصال</h5>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> شارع المطاعم، الرياض، السعودية</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> +966 123 456 789</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> info@tabliya.com</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> open: 10:00 AM - 12:00 AM</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright fade-in">
+                <p>جميع الحقوق محفوظة &copy; 2023 مطعم طبلية | تم التصميم بتقنيات حديثة</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <script>
+        $(document).ready(function() {
+            // إظهار معرض الدجاج عند الضغط على الزر
+            $('#showChicken').click(function() {
+                $('#chickenGallery').addClass('active');
+                
+                // التمرير السلس إلى المعرض
+                $('html, body').animate({
+                    scrollTop: $('#chickenGallery').offset().top - 70
+                }, 800);
+            });
+            
+            // تأثير التمرير على شريط التنقل
+            $(window).scroll(function() {
+                if ($(window).scrollTop() > 50) {
+                    $('.navbar').addClass('scrolled');
+                } else {
+                    $('.navbar').removeClass('scrolled');
+                }
+                
+                // تأثير الظهور عند التمرير
+                $('.fade-in').each(function() {
+                    var elementTop = $(this).offset().top;
+                    var windowBottom = $(window).scrollTop() + $(window).height();
+                    
+                    if (elementTop < windowBottom - 100) {
+                        $(this).addClass('visible');
+                    }
+                });
+            });
+            
+            // تشغيل تأثير الظهور عند التحميل
+            $(window).trigger('scroll');
+            
+            // إخفاء المعرض عند الضغط على زر آخر (لأغراض العرض)
+            $('.category-card .btn-primary').not('#showChicken').click(function() {
+                $('#chickenGallery').removeClass('active');
+                alert('هذا الزر لأغراض العرض فقط. المعرض الحقيقي سيعرض التصنيف المحدد.');
+            });
+        });
+    </script>
+</body>
+</html>
